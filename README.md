@@ -24,15 +24,15 @@ python calendar_tracker.py
 
 The app saves changes to `events.json` in the current directory. Use
 `python calendar_tracker.py --data my_calendar.json` to choose another file.
-Corrupt input stops startup without overwriting the original. Writes replace the
-file only after the new data has been written successfully. This is a local,
-calendar for one process. Do not open the same data file in multiple instances.
+Corrupt input stops startup without overwriting the original. Each save goes to a
+temporary file that then replaces the old one, so a failed replacement leaves the
+old file as it was. Run only one instance per data file.
 
 Menu option 6 exports `id`, `title`, and `starts_at` columns in calendar order.
 Choose a new destination filename. Existing files are never overwritten. CSV
-uses UTF-8 with a byte order mark for spreadsheet compatibility. Titles beginning
-with a spreadsheet formula character receive a leading apostrophe in the export,
-while the saved calendar keeps the original title.
+uses UTF-8 with a byte order mark for spreadsheet compatibility. A title such as
+`=SUM(1,2)` is exported as `'=SUM(1,2)` so a spreadsheet reads it as text, while
+the saved calendar keeps `=SUM(1,2)`.
 
 Enter dates and local times in `YYYY-MM-DD HH:MM` format, such as
 `2026-11-01 09:00`. Event identifiers remain stable during a session. The app does

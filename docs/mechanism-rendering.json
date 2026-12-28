@@ -6,17 +6,17 @@
   "adapter": {
     "source": "presentation/tokens.json",
     "roles": {
-      "canvas": "#090909",
+      "canvas": "#000000",
       "panel": "#151515",
-      "text": "#f4f4f4",
-      "muted": "#bcbcbc",
-      "line": "#858585"
+      "text": "#ffffff",
+      "muted": "#cccccc",
+      "line": "#999999"
     }
   },
   "inputs_sha256_lf": {
     "calendar_tracker.py": "18b9607b27a63ce984c84bff87b675a3879cb1fd1d6265bff4c2deab561b4c78",
-    "docs/mechanism.json": "bac2d6cb3e40470d6e9a0ab9b836b761b7f4906c88465b4c841ee240e18b4959",
-    "presentation/tokens.json": "728a3c8529ed55244a954a2676a259fc89657921de721e0e2660ce7b67c16c6d",
+    "docs/mechanism.json": "eec82aa295d75190854cf45939e1e8b885a4c8e9a0d9e9acab2ad5a41c6e6774",
+    "presentation/tokens.json": "900f33fb701d93c66209255e92a5712590309b6f2c9726da7f99af4985f7c65e",
     "test_calendar_tracker.py": "8ac0fd5fc98e4977261542d5ad07e3d8c0f71ab876bf48da48d8505bd7421918",
     "tools/render_mechanism.py": "84d16a9a70c0bc7c842c42c2d37a06d5734c26eb8eacb84eb6576a1ece578f20"
   },
@@ -91,9 +91,9 @@
     }
   },
   "outputs_sha256": {
-    "site/mechanism-obscur-wide.png": "aa8758e4a32aaa407bbe13e4b882d80af5929d5ab77cef156f54d8e6234336ee",
-    "site/mechanism-obscur-wide.svg": "b09b028ac7437be649bebc7d6699335735b9744a458c14f6412caa6d37d4d14c",
-    "site/mechanism-obscur-narrow.png": "d75f36173e027f51f6179d61b126b609a8e68d77dd47a61aec51e40b0aa65c0e",
-    "site/mechanism-obscur-narrow.svg": "e5f3c86bb0465ae69942ba5fd5ef6ba6e54b9344766b2f9c86de8d6276af4849"
+    "site/mechanism-obscur-wide.png": "50c925d1567bc21720abb63f1575cb2b16c26cc623d14340b05540a6e279948d",
+    "site/mechanism-obscur-wide.svg": "d7b7fa5fd1130412387aecf5e87dbb1818f5caf0e9e61f18d1a40b02a6d7965b",
+    "site/mechanism-obscur-narrow.png": "372e2e6499f4781d4144ad72fc8907b3b504609a077a536330720fad116717fe",
+    "site/mechanism-obscur-narrow.svg": "74116d27ba37d9fbf6fb423473e8719ceac5a38421814f8f9dca32135adc0613"
   }
 }
