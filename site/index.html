@@ -33,7 +33,7 @@
         </picture></a>
         <figcaption>A conceptual example from the public implementation, not an application screenshot or a new execution. Open the graphic for the SVG at full size.</figcaption>
       </figure>
-      <p>A title must contain text, and the date must be real and padded with zeros. A valid change is written to a temporary file before replacing the JSON calendar. Only then does the state in memory change. A failed write leaves the previous state in memory available.</p>
+      <p>The program rejects <code>2026-02-30 09:00</code>, a date February does not have, and <code>2026-1-1 9:00</code>, which lacks zeros. Saving Lab review writes a temporary file, then puts it in place of the JSON calendar. Memory changes last, so a failed write leaves file and memory alone.</p>
     </section>
     <section id="example" aria-labelledby="example-heading">
       <h2 id="example-heading">One synthetic event, two inspectable files</h2>
@@ -49,7 +49,7 @@
       <h3>CSV export</h3>
       <pre tabindex="0"><code>id,title,starts_at
 1,Lab review,2026-11-01 09:00</code></pre>
-      <p>The actual exporter writes a UTF-8 byte order mark for spreadsheet compatibility and refuses an existing destination. Titles that begin with a formula character receive a leading apostrophe in the CSV while stored titles stay unchanged. The JSON and CSV above are explanatory text, not downloadable personal data.</p>
+      <p>The actual exporter writes a UTF-8 byte order mark for spreadsheet compatibility and refuses an existing destination. A title <code>=SUM(1,2)</code> is exported as <code>'=SUM(1,2)</code> so a spreadsheet reads it as text. The stored title is unchanged. The JSON and CSV above are explanatory text, not downloadable personal data.</p>
       <p><a href="https://github.com/T92T1914/calendar-tracker-ai/blob/main/calendar_tracker.py">Read validation, persistence and export</a> or <a href="https://github.com/T92T1914/calendar-tracker-ai/blob/main/test_calendar_tracker.py">inspect the tests that use temporary files</a>.</p>
     </section>
     <section id="run" aria-labelledby="run-heading">
@@ -61,7 +61,7 @@ python -m unittest -v</code></pre>
     </section>
     <section id="limits" aria-labelledby="limits-heading">
       <h2 id="limits-heading">A small coursework boundary</h2>
-      <p>This is a local calendar for one process. There are no accounts, synchronization, reminders, online calendar integration or timezone handling. Corrupt storage stops startup rather than being replaced with an empty file. Atomic file replacement is not a production backup or a system that coordinates several processes.</p>
+      <p>This is a local calendar for one process. There are no accounts, synchronization, reminders, online calendar integration or timezone handling. Corrupt storage stops startup rather than being replaced with an empty file. Swapping in a new file is not a backup and does not coordinate two running copies.</p>
       <p>The five versions cover events in memory, JSON persistence, editing, search and CSV export. The diagram explains those choices. It does not claim deployment of the local application, production use or model capability.</p>
       <p><a href="https://github.com/T92T1914/calendar-tracker-ai/blob/main/docs/mechanism.md">Graphic source, rendering and typography limits</a> · <a href="build-identity.json">Build identity of the static page</a> · <a href="https://github.com/T92T1914/T92T1914">Return to the portfolio</a></p>
     </section>

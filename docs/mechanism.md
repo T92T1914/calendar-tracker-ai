@@ -9,16 +9,17 @@ The synthetic worked example starts with an empty calendar. `Lab review` at
 has no timezone. Read [the actual validation/storage/export code](../calendar_tracker.py)
 and [tests that use temporary files](../test_calendar_tracker.py) for behavior.
 
-Persistence writes and flushes a temporary file before replacing the JSON path,
-then updates memory. Corrupt input stops startup without an empty replacement.
-CSV export creates a new path exclusively, writes `id,title,starts_at` in calendar
-order with a UTF-8 BOM, and protects titles that begin with a formula character in the export while
-preserving stored text. This is behavior for one local process, not synchronization,
-a backup service, an AI model or a browser calendar.
+Saving `Lab review` writes the calendar to a temporary file, flushes it to disk and
+moves it over the JSON file. Memory changes last. Corrupt input stops startup.
+CSV export refuses an existing path, writes `id,title,starts_at` in calendar order
+and starts with a byte order mark that tells a spreadsheet the text is UTF-8. A
+title `=SUM(1,2)` is exported as `'=SUM(1,2)`. One local process runs it, with no sync or
+backup. It is no AI or browser calendar.
 
 The static page's local Inter declarations have system fallbacks. It distributes
-no font files. Its small pinned adapter records the established family source at
-`7a57fe750ff50205a17e1d342106a0d3f2777159`. No theme is fetched at runtime. Obscur
+no font files. `presentation/tokens.json` records source
+revision `7a57fe750ff50205a17e1d342106a0d3f2777159` for the page and
+`4693831b51f2b3fa268d830fd9b977fb70c83e3d` for the figure. Obscur
 is the baseline for a first visit and for visitors without JavaScript. A saved explicit Auto/Clair/Obscur choice
 is optional and affects only the static explanation.
 
